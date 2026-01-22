@@ -1,13 +1,14 @@
-import { CameraPreviewController, requestCameraPermission } from '../utils/CameraUtil';
 import {
+  CameraPreviewController,
+  requestCameraPermission,
   testQrDecode
-} from '../utils/QRBarCodeUtil'
+} from 'shared_library'
 import { common } from '@kit.AbilityKit';
 
 @Entry
 @Component
-struct QRCodeExample {
-  @State qrCodeValue: string = 'hello world';
+struct Index {
+  // @State qrCodeValue: string = 'hello world';
   @State decodedText: string = '';
   @State qrCodeWidth: number = 200;
   @State qrCodeHeight: number = 200;
@@ -15,6 +16,7 @@ struct QRCodeExample {
   @State private surfaceId: string = ''
   private camPreview: CameraPreviewController | null = null
   @State private cameraError: string = ''
+  @State private liveQrResult: string = ''
   private context: common.UIAbilityContext = this.getUIContext().getHostContext() as common.UIAbilityContext;
 
   aboutToDisappear(): void {
@@ -23,17 +25,20 @@ struct QRCodeExample {
 
   build() {
     Column({ space: 10 }) {
-      QRCode(this.qrCodeValue)
-        .width(200)
-        .height(200)
-        .backgroundColor("#00ffffff")
+      // QRCode(this.qrCodeValue)
+      //   .width(200)
+      //   .height(200)
+      //   .backgroundColor("#00ffffff")
 
-      Text(this.decodedText)
+      // Text(this.decodedText)
 
-      Button('Test Decode')
-        .onClick(() =>
-        this.decodedText = testQrDecode(this.qrCodeValue, this.qrCodeWidth, this.qrCodeHeight)
-        )
+      // 实时扫码结果
+      Text(this.liveQrResult)
+
+      // Button('Test Decode')
+      //   .onClick(() =>
+      //   this.decodedText = testQrDecode(this.qrCodeValue, this.qrCodeWidth, this.qrCodeHeight)
+      //   )
 
       Column() {
         XComponent({
@@ -61,6 +66,9 @@ struct QRCodeExample {
               }
 
               this.camPreview = new CameraPreviewController(this.context)
+              this.camPreview.setQrCallback((text: string) => {
+                this.liveQrResult = text
+              })
               await this.camPreview.start(this.surfaceId)
 
               this.cameraError = ''

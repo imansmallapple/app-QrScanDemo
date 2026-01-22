@@ -7,11 +7,24 @@
         "material": {
           "certpath": "C:\\Users\\chens\\.ohos\\config\\default_QrScanDemo_mrUvjQrvLSkFWOdY2L9LFlU9tAPDk-kF7oD_NVLQmi8=.cer",
           "keyAlias": "debugKey",
-          "keyPassword": "0000001BD26EB5D4950F28C1743316DBE96F544E31A015F07D2E8834D89942EA04ED0CF973D7890F3851FA",
+          "keyPassword": "0000001B9EF9BD58118322534682C6C743BD78BA3215B73426732BBC69448F0BEFCD0A98821E4F9EA98037",
           "profile": "C:\\Users\\chens\\.ohos\\config\\default_QrScanDemo_mrUvjQrvLSkFWOdY2L9LFlU9tAPDk-kF7oD_NVLQmi8=.p7b",
           "signAlg": "SHA256withECDSA",
           "storeFile": "C:\\Users\\chens\\.ohos\\config\\default_QrScanDemo_mrUvjQrvLSkFWOdY2L9LFlU9tAPDk-kF7oD_NVLQmi8=.p12",
-          "storePassword": "0000001B37514189BD9F43B4CE0C47E06EB19C4EBA97E4EDF1C097FE177A943C2BFD3851DE6A3AB7C892EF"
+          "storePassword": "0000001B4C58D1352437DF88489C4D7809D793C7FAEA96D49B8E1058D11636355ABDE3674B4090CCB007BF"
+        }
+      },
+      {
+        "name": "watch",
+        "type": "HarmonyOS",
+        "material": {
+          "certpath": "C:\\Users\\chens\\.ohos\\config\\watch_QrScanDemo_mrUvjQrvLSkFWOdY2L9LFlU9tAPDk-kF7oD_NVLQmi8=.cer",
+          "keyAlias": "debugKey",
+          "keyPassword": "0000001B392444070567AC0082FD6B3ADAB29D9418B9ACAA402FE921AB257DDC0958810D43F1A24BB4988F",
+          "profile": "C:\\Users\\chens\\.ohos\\config\\watch_QrScanDemo_mrUvjQrvLSkFWOdY2L9LFlU9tAPDk-kF7oD_NVLQmi8=.p7b",
+          "signAlg": "SHA256withECDSA",
+          "storeFile": "C:\\Users\\chens\\.ohos\\config\\watch_QrScanDemo_mrUvjQrvLSkFWOdY2L9LFlU9tAPDk-kF7oD_NVLQmi8=.p12",
+          "storePassword": "0000001B53BE7D392F791EE98964B28715CA146FB1054EB4260C6B1C1681AC377A2803A2AB88F7DA89205A"
         }
       }
     ],
@@ -41,8 +54,8 @@
   },
   "modules": [
     {
-      "name": "entry",
-      "srcPath": "./entry",
+      "name": "mobile",
+      "srcPath": "./mobile",
       "targets": [
         {
           "name": "default",
@@ -51,6 +64,30 @@
           ]
         }
       ]
-    }
+    },
+    {
+      "name": "wearable",
+      "srcPath": "./wearable",
+      "targets": [
+        {
+          "name": "default",
+          "applyToProducts": [
+            "default"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "shared_library",
+      "srcPath": "./shared_library",
+      "targets": [
+        {
+          "name": "default",
+          "applyToProducts": [
+            "default"
+          ]
+        }
+      ]
+    },
   ]
 }

@@ -1,9 +1,10 @@
 {
   "module": {
-    "name": "entry_test",
+    "name": "shared_library_test",
     "type": "feature",
     "deviceTypes": [
-      "phone"
+      "phone",
+      "wearable"
     ],
     "deliveryWithInstall": true,
     "installationFree": false

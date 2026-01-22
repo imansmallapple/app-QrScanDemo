@@ -1,10 +1,12 @@
 {
-  "name": "entry",
+  "name": "wearable",
   "version": "1.0.0",
   "description": "Please describe the basic information.",
   "main": "",
   "author": "",
   "license": "",
-  "dependencies": {}
+  "dependencies": {
+    "shared_library": "file:../shared_library"
+  }
 }
 
