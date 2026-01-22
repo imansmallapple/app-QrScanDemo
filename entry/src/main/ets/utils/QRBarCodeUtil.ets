@@ -92,3 +92,20 @@ export function bitMatrixToArgbInt32(
   return pixels;
 }
 
+export function testQrDecode(value: string, width: number, height: number): string {
+  try {
+    const width: number = 200;
+    const height: number = 200;
+
+    // 建议 margin 不要 0, 生成二维码矩阵
+    const matrix: BitMatrix = encodeQrToMatrix(value, width, height, 2);
+    // BitMatrix → ARGB 像素数组
+    const pixels: Int32Array = bitMatrixToArgbInt32(matrix, width, height);
+    // 用 Zxing 解码
+    const text: string | null = decodeQr(pixels, width, height);
+
+    return text ?? 'qr code not detected!';
+  } catch (e) {
+    return '(decode failed)';
+  }
+}
