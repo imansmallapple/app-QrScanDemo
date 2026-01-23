@@ -3,7 +3,7 @@
 QrScanDemo is an OpenHarmony / HarmonyOS sample that demonstrates efficient QR code scanning by combining OpenCV-based detection with zxing-based decoding. The goal is to reduce CPU load and device heating compared with decoding every camera frame directly.
 
 ## Table of Contents
-
+- [Screenshots](#screenshots)  
 - [How to Start](#how-to-start)  
 - [License](#license)  
 - [Modules](#modules)  
@@ -13,6 +13,10 @@ QrScanDemo is an OpenHarmony / HarmonyOS sample that demonstrates efficient QR c
 - [Development Notes](#development-notes)
 - [Building and Running](#building-and-running)
 - [Performance Tuning](#performance-tuning)
+
+## Screenshots
+![alt text](images/image1.jpg)  
+![alt text](images/image2.jpg)  
 
 ## How to Start
 
