@@ -6,6 +6,6 @@
   "author": "",
   "license": "",
   "dependencies": {
-    "shared_library": "file:../shared_library"
+    "shared_library": "file:../shared_library",
   }
 }

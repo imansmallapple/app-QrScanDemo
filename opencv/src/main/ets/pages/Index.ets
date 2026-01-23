@@ -1,30 +1,75 @@
-import { hilog } from '@kit.PerformanceAnalysisKit';
-import testNapi from 'libentry.so';
-
-const DOMAIN = 0x0000;
+import {
+  CameraPreviewController,
+  requestCameraPermission,
+} from 'shared_library'
+import { common } from '@kit.AbilityKit';
 
 @Entry
 @Component
 struct Index {
-  @State message: string = 'Hello World';
+  @State decodedText: string = '';
+  @State qrCodeWidth: number = 200;
+  @State qrCodeHeight: number = 200;
+  private xController: XComponentController = new XComponentController()
+  @State private surfaceId: string = ''
+  private camPreview: CameraPreviewController | null = null
+  @State private cameraError: string = ''
+  @State private liveQrResult: string = ''
+  private context: common.UIAbilityContext = this.getUIContext().getHostContext() as common.UIAbilityContext;
+
+  aboutToDisappear(): void {
+    this.camPreview?.stop()
+  }
 
   build() {
-    Row() {
+    Column({ space: 10 }) {
+      Text(this.liveQrResult)
+
       Column() {
-        Text(this.message)
-          .fontSize($r('app.float.page_text_font_size'))
-          .fontWeight(FontWeight.Bold)
-          .onClick(() => {
-            this.message = 'Welcome';
-            console.log('testTag');
-            console.info('testTag', 'Test NAPI 2 + 3 = %{public}d', testNapi.add(2, 3));
-            this.getUIContext().getRouter().pushUrl({
-              url:'pages/image2Gray'
-            })
+        XComponent({
+          id: 'cameraPreview',
+          type: XComponentType.SURFACE,
+          controller: this.xController
+        })
+          .onLoad(async () => {
+            try {
+              this.xController.setXComponentSurfaceRect({
+                offsetX: 0,
+                offsetY: 0,
+                surfaceWidth: 1080,
+                surfaceHeight: 1080
+              })
+
+              this.surfaceId = this.xController.getXComponentSurfaceId()
+              if (this.surfaceId.length === 0) {
+                throw new Error('surfaceId is empty')
+              }
+
+              const ok: boolean = await requestCameraPermission(this.context)
+              if (!ok) {
+                throw new Error('camera permission denied')
+              }
+
+              this.camPreview = new CameraPreviewController(this.context)
+              this.camPreview.setQrCallback((text: string) => {
+                this.liveQrResult = text
+              })
+              await this.camPreview.start(this.surfaceId)
+
+              this.cameraError = ''
+            } catch (e) {
+              this.cameraError = String(e)
+            }
           })
+          .width("100%")
+          .height(480)
+          .margin({ left: 45 })
       }
-      .width('100%')
+      .justifyContent(FlexAlign.Center)
+      .alignItems(HorizontalAlign.Center)
+      .width("100%")
     }
-    .height('100%')
+    .width('100%')
+    .margin({ top: 5 })
   }
 }
