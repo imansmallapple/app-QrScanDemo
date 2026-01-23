@@ -5,6 +5,11 @@ import common from '@ohos.app.ability.common'
 import { decodeQr } from './QRBarCodeUtil'
 import nativeCv from 'libentry.so'
 
+interface QrPoint {
+  x: number;
+  y: number;
+}
+
 async function requestCameraPermission(ctx: common.Context): Promise<boolean> {
   const atManager = abilityAccessCtrl.createAtManager()
   const permissions: Permissions[] = ['ohos.permission.CAMERA']
@@ -22,9 +27,12 @@ class CameraPreviewController {
   private imageReceiver: image.ImageReceiver | null = null
   private decoding: boolean = false
   private qrCallback: ((text: string) => void) | null = null
-
-  // Optional callback to report pure OpenCV detection state to UI
-  private detectCallback: ((hasQr: boolean) => void) | null = null
+  private detectCallback: ((hasQr: boolean, points: QrPoint[], frameWidth: number, frameHeight: number) => void) | null = null
+  private frameWidth: number = 0
+  private frameHeight: number = 0
+  // 跳帧检测：只在每 detectFrameInterval 帧上做一次 OpenCV 检测和 ZXing 解码
+  private frameIndex: number = 0
+  private readonly detectFrameInterval: number = 3
 
   // 使用 OpenCV 做检测 + ZXing 解码 的节流参数
   private lastDecodeTime: number = 0
@@ -32,7 +40,7 @@ class CameraPreviewController {
   private readonly decodeIntervalMs: number = 800
   // 需要连续检测到多少帧二维码后才触发一次解码，用来过滤抖动
   private detectStableCount: number = 0
-  private readonly detectStableThreshold: number = 2
+  private readonly detectStableThreshold: number = 3
 
   constructor(ctx: common.Context) {
     this.ctx = ctx
@@ -43,8 +51,9 @@ class CameraPreviewController {
     this.qrCallback = cb
   }
 
-   // Report whether OpenCV sees a QR candidate in the current frame
-  setDetectCallback(cb: (hasQr: boolean) => void): void {
+  // Report whether OpenCV sees a QR candidate in the current frame and its bounding points
+  // also passes the frame width/height for coordinate scaling on the UI side
+  setDetectCallback(cb: (hasQr: boolean, points: QrPoint[], frameWidth: number, frameHeight: number) => void): void {
     this.detectCallback = cb
   }
 
@@ -61,6 +70,10 @@ class CameraPreviewController {
     }
 
     const profile: camera.Profile = caps.previewProfiles[0]
+
+    // Record the frame size used for preview and ImageReceiver
+    this.frameWidth = profile.size.width
+    this.frameHeight = profile.size.height
 
     this.input = await this.manager.createCameraInput(device)
     await this.input.open()
@@ -94,6 +107,13 @@ class CameraPreviewController {
       this.decoding = true
       try {
         const imageData: image.Image = await this.imageReceiver.readNextImage()
+
+        // 跳帧：只在每 detectFrameInterval 帧上做一次检测和解码，其余帧直接丢弃以降低 CPU 负载
+        this.frameIndex++
+        if (this.frameIndex % this.detectFrameInterval !== 0) {
+          await imageData.release()
+          return
+        }
         const component: image.Component = await imageData.getComponent(4)
         const buffer: ArrayBuffer = component.byteBuffer
 
@@ -102,16 +122,19 @@ class CameraPreviewController {
         const pixels: Uint8ClampedArray = new Uint8ClampedArray(buffer)
 
         let hasQr: boolean = false
+        let points: QrPoint[] = []
         try {
-          // 仅做快速检测，不解码
-          hasQr = nativeCv.detectQr(buffer, width, height)
+          const detectResult = nativeCv.detectQr(buffer, width, height)
+          hasQr = detectResult.hasQr
+          points = detectResult.points as QrPoint[]
         } catch (e) {
           // 如果 native 检测异常，退回到旧逻辑：直接 ZXing 解码
           hasQr = true
+          points = []
         }
 
         if (this.detectCallback) {
-          this.detectCallback(hasQr)
+          this.detectCallback(hasQr, points, width, height)
         }
 
         if (hasQr) {

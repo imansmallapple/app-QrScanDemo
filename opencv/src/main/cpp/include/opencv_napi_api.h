@@ -19,7 +19,8 @@
 #include "napi/native_api.h"
 
 // 使用 OpenCV 检测是否存在二维码候选区域
-// 参数约定：DetectQr(ArrayBuffer luminances, int width, int height) -> boolean
+// 参数约定：DetectQr(ArrayBuffer luminances, int width, int height)
+// 返回 JS 对象：{ hasQr: boolean, points: {x:number,y:number}[] }
 napi_value DetectQr(napi_env env, napi_callback_info info);
 
 #endif // _OPENCV_NAPI_INTERFACE_H_
