@@ -26,7 +26,7 @@ struct Index {
     Column() {
       // Header
       Column() {
-        Text('OpenCV QR Scanner')
+        Text('QR Scanner')
           .fontSize(26)
           .fontWeight(FontWeight.Bold)
           .fontColor(Color.White)

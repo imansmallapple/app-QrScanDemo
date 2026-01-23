@@ -3,28 +3,26 @@
     "signingConfigs": [
       {
         "name": "default",
-        "type": "HarmonyOS",
         "material": {
-          "certpath": "C:\\Users\\chens\\.ohos\\config\\default_QrScanDemo_mrUvjQrvLSkFWOdY2L9LFlU9tAPDk-kF7oD_NVLQmi8=.cer",
+          "certpath": "C:/Users/chens/.ohos/config/openharmony/default_QrScanDemo_mrUvjQrvLSkFWOdY2L9LFlU9tAPDk-kF7oD_NVLQmi8=.cer",
           "keyAlias": "debugKey",
-          "keyPassword": "0000001B9EF9BD58118322534682C6C743BD78BA3215B73426732BBC69448F0BEFCD0A98821E4F9EA98037",
-          "profile": "C:\\Users\\chens\\.ohos\\config\\default_QrScanDemo_mrUvjQrvLSkFWOdY2L9LFlU9tAPDk-kF7oD_NVLQmi8=.p7b",
+          "keyPassword": "0000001B3980BE0FE8DB189A8901670289AE77AC2482B4CA0B8315DAF3D85A25B2C71DBB38C51F62D392BA",
+          "profile": "C:/Users/chens/.ohos/config/openharmony/default_QrScanDemo_mrUvjQrvLSkFWOdY2L9LFlU9tAPDk-kF7oD_NVLQmi8=.p7b",
           "signAlg": "SHA256withECDSA",
-          "storeFile": "C:\\Users\\chens\\.ohos\\config\\default_QrScanDemo_mrUvjQrvLSkFWOdY2L9LFlU9tAPDk-kF7oD_NVLQmi8=.p12",
-          "storePassword": "0000001B4C58D1352437DF88489C4D7809D793C7FAEA96D49B8E1058D11636355ABDE3674B4090CCB007BF"
+          "storeFile": "C:/Users/chens/.ohos/config/openharmony/default_QrScanDemo_mrUvjQrvLSkFWOdY2L9LFlU9tAPDk-kF7oD_NVLQmi8=.p12",
+          "storePassword": "0000001B58D07C26BC37FC66E71604AC059DAE564B5763469CC8F50F3B5BEBFCE9AB8FA5B758E9D7AD4ECD"
         }
       },
       {
         "name": "watch",
-        "type": "HarmonyOS",
         "material": {
-          "certpath": "C:\\Users\\chens\\.ohos\\config\\watch_QrScanDemo_mrUvjQrvLSkFWOdY2L9LFlU9tAPDk-kF7oD_NVLQmi8=.cer",
+          "certpath": "C:/Users/chens/.ohos/config/watch_QrScanDemo_mrUvjQrvLSkFWOdY2L9LFlU9tAPDk-kF7oD_NVLQmi8=.cer",
           "keyAlias": "debugKey",
-          "keyPassword": "0000001B392444070567AC0082FD6B3ADAB29D9418B9ACAA402FE921AB257DDC0958810D43F1A24BB4988F",
-          "profile": "C:\\Users\\chens\\.ohos\\config\\watch_QrScanDemo_mrUvjQrvLSkFWOdY2L9LFlU9tAPDk-kF7oD_NVLQmi8=.p7b",
+          "keyPassword": "0000001BAA9D060B4274EBD3B408AE8A71BD3A49CA1753A42CCF2CF4A739D4B1458AA810A6F2405EA3F98A",
+          "profile": "C:/Users/chens/.ohos/config/watch_QrScanDemo_mrUvjQrvLSkFWOdY2L9LFlU9tAPDk-kF7oD_NVLQmi8=.p7b",
           "signAlg": "SHA256withECDSA",
-          "storeFile": "C:\\Users\\chens\\.ohos\\config\\watch_QrScanDemo_mrUvjQrvLSkFWOdY2L9LFlU9tAPDk-kF7oD_NVLQmi8=.p12",
-          "storePassword": "0000001B53BE7D392F791EE98964B28715CA146FB1054EB4260C6B1C1681AC377A2803A2AB88F7DA89205A"
+          "storeFile": "C:/Users/chens/.ohos/config/watch_QrScanDemo_mrUvjQrvLSkFWOdY2L9LFlU9tAPDk-kF7oD_NVLQmi8=.p12",
+          "storePassword": "0000001B9513C41309E9F4EF74679E0F91DF411C4B25FE77018255801EC338D7A901FE81728786C5F01C01"
         }
       }
     ],

@@ -1,6 +1,63 @@
 # QrScanDemo
 
-QrScanDemo is an OpenHarmony / HarmonyOS sample that demonstrates efficient QR code scanning by combining OpenCV-based detection with ZXing-based decoding. The goal is to reduce CPU load and device heating compared with decoding every camera frame directly.
+QrScanDemo is an OpenHarmony / HarmonyOS sample that demonstrates efficient QR code scanning by combining OpenCV-based detection with zxing-based decoding. The goal is to reduce CPU load and device heating compared with decoding every camera frame directly.
+
+## Table of Contents
+
+- [How to Start](#how-to-start)  
+- [License](#license)  
+- [Modules](#modules)  
+- [QR Scanning Pipeline](#qr-scanning-pipeline)
+- [Workflow](#workflow)
+- [Tech Stack](#tech-stack)
+- [Development Notes](#development-notes)
+- [Building and Running](#building-and-running)
+- [Performance Tuning](#performance-tuning)
+
+## How to Start
+
+1. **Clone the repository**
+- On your development machine run:
+
+```python
+git clone https://github.com/eclipse-oniro4openharmony/app-QrScanDemo
+```
+
+```
+cd QrScanDemo
+```
+
+2. **Open in DevEco Studio**
+- Start DevEco Studio and choose **Open Existing Project**.
+- Select the cloned `QrScanDemo` directory.
+
+3. **Install ZXing dependency for mobile module**
+- Go into the mobile module directory and install the QR decoding library:
+
+```bash
+cd mobile
+```
+
+```bash
+ohpm install @ohos/zxing
+```
+
+4. **Select run configuration**
+- In DevEco Studio, choose the `mobile` module as the run target (you can also run the `wearable` module on your HarmonyOS watch).
+- Make sure a device or emulator with camera capability is connected.
+
+> **Note**:
+> For `mobile` module, device os is `OpenHarmony` and for `wearable` module, device os is `HarmonyOS`.
+
+5. **Build and run**
+- Click **Run** to build and deploy.
+- On the device, grant camera permission when prompted, then point the camera at a QR code to see detection and decoding in action.
+
+## License
+This project is licensed under the Apache License, Version 2.0.
+
+For the complete license terms, see the Apache 2.0 license at:
+https://www.apache.org/licenses/LICENSE-2.0
 
 ## Modules
 
@@ -51,6 +108,39 @@ QrScanDemo is an OpenHarmony / HarmonyOS sample that demonstrates efficient QR c
      - Last decoded QR string from ZXing.
    - The camera preview is rendered via `XComponent`.
 
+## Workflow
+
+- Launch the app and open the QR scanning page (mobile or opencv demo).
+- The app requests camera permission (`ohos.permission.CAMERA`) from the user.
+- Once granted, `CameraPreviewController` initializes the camera input, preview output, and `ImageReceiver`.
+- The preview stream is rendered to the `XComponent`, while `ImageReceiver` pulls frames for analysis.
+- For every N-th frame (according to `detectFrameInterval`):
+  - The gray/Y buffer is passed to the native `detectQr` function in `libentry.so`.
+  - If `hasQr` is true and detection is stable enough, ZXing `decodeQr` is invoked on the same buffer.
+- The decoded QR text is propagated back to the page and displayed in the UI.
+- When leaving the page or ability, the capture session and camera input are stopped and resources are released.
+
+## Tech Stack
+
+- **Platform**
+  - OpenHarmony / HarmonyOS application, buildable with DevEco Studio and hvigor.
+
+- **Languages & UI**
+  - ArkTS / ETS for application logic and UI components.
+  - `XComponent`, `Column`, `Stack`, `Text`, and `Image` for building the scanning UI.
+
+- **Native & Computer Vision**
+  - C++ native module exposed via NAPI (`libentry.so`).
+  - OpenCV (e.g., `cv::QRCodeDetector`) for QR region detection on gray/Y frames.
+
+- **Decoding Library**
+  - `@ohos/zxing` for QR code decoding (`MultiFormatReader`, `RGBLuminanceSource`, `BinaryBitmap`, `HybridBinarizer`).
+
+- **System APIs**
+  - `@ohos.multimedia.camera` for camera devices, inputs, and preview outputs.
+  - `@ohos.multimedia.image` for `ImageReceiver`, `PixelMap`, and image buffers.
+  - `@ohos.abilityAccessCtrl` for runtime permission requests.
+
 ## Development Notes
 
 - **NAPI / native**
@@ -89,6 +179,4 @@ Key knobs to balance responsiveness and thermal performance:
 
 You can adjust these values in `CameraPreviewController` to suit different devices or use cases.
 
-## License
 
-This project is provided as a demonstration/sample. Add your own license text here if needed.
