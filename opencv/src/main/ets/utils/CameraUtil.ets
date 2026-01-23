@@ -23,6 +23,9 @@ class CameraPreviewController {
   private decoding: boolean = false
   private qrCallback: ((text: string) => void) | null = null
 
+  // Optional callback to report pure OpenCV detection state to UI
+  private detectCallback: ((hasQr: boolean) => void) | null = null
+
   // 使用 OpenCV 做检测 + ZXing 解码 的节流参数
   private lastDecodeTime: number = 0
   // 两次真正 ZXing 解码之间的最小时间间隔，避免频繁解码导致发热
@@ -38,6 +41,11 @@ class CameraPreviewController {
 
   setQrCallback(cb: (text: string) => void): void {
     this.qrCallback = cb
+  }
+
+   // Report whether OpenCV sees a QR candidate in the current frame
+  setDetectCallback(cb: (hasQr: boolean) => void): void {
+    this.detectCallback = cb
   }
 
   async start(surfaceId: string): Promise<void> {
@@ -100,6 +108,10 @@ class CameraPreviewController {
         } catch (e) {
           // 如果 native 检测异常，退回到旧逻辑：直接 ZXing 解码
           hasQr = true
+        }
+
+        if (this.detectCallback) {
+          this.detectCallback(hasQr)
         }
 
         if (hasQr) {

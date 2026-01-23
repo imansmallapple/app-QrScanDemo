@@ -1,7 +1,7 @@
 import {
   CameraPreviewController,
   requestCameraPermission,
-} from 'shared_library'
+} from '../utils/CameraUtil'
 import { abilityAccessCtrl, common, Permissions } from '@kit.AbilityKit';
 import Log from '../utils/Log';
 
@@ -16,6 +16,7 @@ struct Index {
   private camPreview: CameraPreviewController | null = null
   @State private cameraError: string = ''
   @State private liveQrResult: string = ''
+  @State private openCvDetection: string = 'OpenCV: No QR detected'
   private context: common.UIAbilityContext = this.getUIContext().getHostContext() as common.UIAbilityContext;
   private atManager: abilityAccessCtrl.AtManager | null = null;
 
@@ -43,7 +44,26 @@ struct Index {
 
   build() {
     Column({ space: 10 }) {
-      Text(this.liveQrResult)
+      // Title and status area
+      Column({ space: 6 }) {
+        Text('OpenCV QR Scanner')
+          .fontSize(24)
+          .fontWeight(FontWeight.Bold)
+
+        Text(this.openCvDetection)
+          .fontSize(16)
+
+        Text(this.liveQrResult && this.liveQrResult.length > 0
+          ? `ZXing result: ${this.liveQrResult}`
+          : 'ZXing result: Waiting for QR code...')
+          .fontSize(16)
+
+        if (this.cameraError && this.cameraError.length > 0) {
+          Text(`Camera error: ${this.cameraError}`)
+            .fontSize(12)
+            .fontColor(Color.Red)
+        }
+      }
 
       Column() {
         XComponent({
@@ -71,6 +91,11 @@ struct Index {
               }
 
               this.camPreview = new CameraPreviewController(this.context)
+              this.camPreview.setDetectCallback((hasQr: boolean) => {
+                this.openCvDetection = hasQr
+                  ? 'OpenCV: QR code detected'
+                  : 'OpenCV: No QR detected'
+              })
               this.camPreview.setQrCallback((text: string) => {
                 this.liveQrResult = text
               })
