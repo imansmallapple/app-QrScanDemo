@@ -89,5 +89,17 @@
         }
       ]
     },
+    {
+      "name": "opencv",
+      "srcPath": "./opencv",
+      "targets": [
+        {
+          "name": "default",
+          "applyToProducts": [
+            "default"
+          ]
+        }
+      ]
+    },
   ]
 }
