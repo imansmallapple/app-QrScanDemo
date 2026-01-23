@@ -1,14 +1,12 @@
 import {
   CameraPreviewController,
   requestCameraPermission,
-  testQrDecode
 } from 'shared_library'
 import { common } from '@kit.AbilityKit';
 
 @Entry
 @Component
 struct Index {
-  // @State qrCodeValue: string = 'hello world';
   @State decodedText: string = '';
   @State qrCodeWidth: number = 200;
   @State qrCodeHeight: number = 200;
@@ -25,20 +23,7 @@ struct Index {
 
   build() {
     Column({ space: 10 }) {
-      // QRCode(this.qrCodeValue)
-      //   .width(200)
-      //   .height(200)
-      //   .backgroundColor("#00ffffff")
-
-      // Text(this.decodedText)
-
-      // 实时扫码结果
       Text(this.liveQrResult)
-
-      // Button('Test Decode')
-      //   .onClick(() =>
-      //   this.decodedText = testQrDecode(this.qrCodeValue, this.qrCodeWidth, this.qrCodeHeight)
-      //   )
 
       Column() {
         XComponent({

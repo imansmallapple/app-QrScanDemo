@@ -9,6 +9,7 @@ import {
   EncodeHintType,
   MultiFormatWriter
 } from "@ohos/zxing";
+import image from '@ohos.multimedia.image'
 
 //zxing解析二维码
 // luminances: 输入的像素数据（通常是 RGB 或 RGBA 解出来的数组）
@@ -90,6 +91,54 @@ export function bitMatrixToArgbInt32(
     }
   }
   return pixels;
+}
+
+// Convert BitMatrix to RGBA_8888 byte buffer for PixelMap
+export function bitMatrixToRgba8888(
+  matrix: BitMatrix,
+  width: number,
+  height: number
+): Uint8Array {
+  const pixels: Uint8Array = new Uint8Array(width * height * 4);
+
+  let i: number = 0;
+  for (let y: number = 0; y < height; y++) {
+    for (let x: number = 0; x < width; x++) {
+      const black: boolean = matrix.get(x, y);
+      const v: number = black ? 0 : 255;
+
+      pixels[i++] = v;   // R
+      pixels[i++] = v;   // G
+      pixels[i++] = v;   // B
+      pixels[i++] = 255; // A
+    }
+  }
+
+  return pixels;
+}
+
+// Encode content to QR BitMatrix and then to PixelMap for Image component
+export async function encodeQrToPixelMap(
+  content: string,
+  size: number,
+  margin: number = 2
+): Promise<image.PixelMap> {
+  const matrix: BitMatrix = encodeQrToMatrix(content, size, size, margin);
+  const rgbaPixels: Uint8Array = bitMatrixToRgba8888(matrix, size, size);
+
+  const initializingOptions: image.InitializationOptions = {
+    size: { width: size, height: size },
+    pixelFormat: image.PixelMapFormat.RGBA_8888,
+    alphaType: image.AlphaType.PREMUL,
+    editable: false
+  };
+
+  const pixelMap: image.PixelMap = await image.createPixelMap(
+    rgbaPixels.buffer as ArrayBuffer,
+    initializingOptions
+  );
+
+  return pixelMap;
 }
 
 export function testQrDecode(value: string, width: number, height: number): string {
