@@ -18,5 +18,8 @@
 
 #include "napi/native_api.h"
 
-napi_value Img2Gray(napi_env env, napi_callback_info info);
+// 使用 OpenCV 检测是否存在二维码候选区域
+// 参数约定：DetectQr(ArrayBuffer luminances, int width, int height) -> boolean
+napi_value DetectQr(napi_env env, napi_callback_info info);
+
 #endif // _OPENCV_NAPI_INTERFACE_H_

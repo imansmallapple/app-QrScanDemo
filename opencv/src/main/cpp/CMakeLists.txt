@@ -11,7 +11,7 @@ include_directories(${NATIVERENDER_ROOT_PATH}
 
 add_library(entry SHARED
             common/common.cpp
-            image_basic/image2Gray.cpp
+            image_basic/qrcode_detect.cpp
             napi_init.cpp)
 
 target_link_libraries(entry PUBLIC

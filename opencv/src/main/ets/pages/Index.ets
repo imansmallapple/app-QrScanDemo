@@ -2,7 +2,8 @@ import {
   CameraPreviewController,
   requestCameraPermission,
 } from 'shared_library'
-import { common } from '@kit.AbilityKit';
+import { abilityAccessCtrl, common, Permissions } from '@kit.AbilityKit';
+import Log from '../utils/Log';
 
 @Entry
 @Component
@@ -16,9 +17,28 @@ struct Index {
   @State private cameraError: string = ''
   @State private liveQrResult: string = ''
   private context: common.UIAbilityContext = this.getUIContext().getHostContext() as common.UIAbilityContext;
+  private atManager: abilityAccessCtrl.AtManager | null = null;
 
   aboutToDisappear(): void {
     this.camPreview?.stop()
+  }
+
+  aboutToAppear(): void {
+    this.atManager = abilityAccessCtrl.createAtManager();
+    this.requestPermissionsAndStart();
+  }
+
+  async requestPermissionsAndStart(): Promise<void> {
+    const perms: Permissions[] = ['ohos.permission.CAMERA'];
+    try {
+      if (this.atManager && this.context) {
+        const result = await this.atManager.requestPermissionsFromUser(this.context, perms);
+        Log.info('permission request result: ' + JSON.stringify(result));
+        // 简单检查授权状态（生产请详判每个权限）
+      }
+    } catch (err) {
+      console.warn('permission request failed: ' + JSON.stringify(err));
+    }
   }
 
   build() {

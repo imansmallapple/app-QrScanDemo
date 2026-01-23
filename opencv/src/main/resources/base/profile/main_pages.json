@@ -1,6 +1,5 @@
 {
   "src": [
-    "pages/Index",
-    "pages/image2Gray"
+    "pages/Index"
   ]
 }

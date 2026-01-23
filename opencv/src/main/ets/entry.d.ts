@@ -1,6 +1,5 @@
 declare module 'libentry.so' {
-  import resourceManager from '@ohos.resourceManager';
-
+  // 与原生 PixelInfo 结构保持一致
   export interface PixelInfo {
     rows: number;
     cols: number;
@@ -10,7 +9,14 @@ declare module 'libentry.so' {
 
   const mod: {
     add(a: number, b: number): number;
-    img2Gray(resmgr: resourceManager.ResourceManager, path: string, file: string): PixelInfo;
+
+    /**
+     * 使用 OpenCV 只做二维码检测（不解码），返回是否存在二维码候选区域。
+     * @param rgbaBuffer 相机帧灰度 / Y 数据，对应 width * height 字节
+     * @param width      图像宽度
+     * @param height     图像高度
+     */
+    detectQr(rgbaBuffer: ArrayBuffer, width: number, height: number): boolean;
   };
 
   export default mod;

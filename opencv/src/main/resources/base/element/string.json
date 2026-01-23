@@ -19,6 +19,10 @@
     {
       "name": "image_gray",
       "value": "Gray"
+    },
+    {
+      "name": "permission_camera",
+      "value": ""
     }
   ]
 }
