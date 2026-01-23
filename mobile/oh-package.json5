@@ -6,6 +6,7 @@
   "author": "",
   "license": "",
   "dependencies": {
-    "shared_library": "file:../shared_library",
+    "libentry.so": "file:./src/main/cpp/types/libentry",
+    "shared_library": "file:../shared_library"
   }
 }

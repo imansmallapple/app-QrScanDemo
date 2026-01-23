@@ -11,9 +11,9 @@ import {
 } from "@ohos/zxing";
 import image from '@ohos.multimedia.image'
 
-//zxing解析二维码
-// luminances: 输入的像素数据（通常是 RGB 或 RGBA 解出来的数组）
-// width/height: 图片宽高
+// Decode QR code using ZXing
+// luminances: input pixel data (typically from decoded RGB or RGBA buffer)
+// width/height: image width and height
 export function decodeQr(
   luminances: Uint8ClampedArray | Int32Array,
   width: number,
@@ -29,7 +29,7 @@ export function decodeQr(
   const luminanceSource: RGBLuminanceSource =
     new RGBLuminanceSource(luminances, width, height);
 
-  // 灰度 -> 二值化 -> ZXing 标准输入
+  // grayscale -> binarization -> ZXing standard input
   const binaryBitmap: BinaryBitmap =
     new BinaryBitmap(new HybridBinarizer(luminanceSource));
 
@@ -37,18 +37,18 @@ export function decodeQr(
     const result = reader.decode(binaryBitmap);
     return result.getText();
   } catch (e) {
-    // 没识别到二维码是正常情况
+    // Not finding a QR code is a normal case
     return 'qr code not detected!'
   }
 }
 
 /**
- * 生成二维码 BitMatrix
+ * Generate QR code BitMatrix
  *
- * @param content 要编码的内容
- * @param width   二维码宽度
- * @param height  二维码高度
- * @param margin  边缘留白（quiet zone），建议 >= 1
+ * @param content Content to be encoded
+ * @param width   QR code width
+ * @param height  QR code height
+ * @param margin  Quiet zone margin (recommended >= 1)
  */
 export function encodeQrToMatrix(
   content: string,
@@ -146,11 +146,11 @@ export function testQrDecode(value: string, width: number, height: number): stri
     const width: number = 200;
     const height: number = 200;
 
-    // 建议 margin 不要 0, 生成二维码矩阵
+    // It is recommended not to set margin to 0 when generating QR matrix
     const matrix: BitMatrix = encodeQrToMatrix(value, width, height, 2);
-    // BitMatrix → ARGB 像素数组
+    // BitMatrix -> ARGB pixel array
     const pixels: Int32Array = bitMatrixToArgbInt32(matrix, width, height);
-    // 用 Zxing 解码
+    // Decode using ZXing
     const text: string | null = decodeQr(pixels, width, height);
 
     return text ?? 'qr code not detected!';

@@ -11,6 +11,10 @@
     {
       "name": "WearableAbility_label",
       "value": "label"
+    },
+    {
+      "name": "app_name",
+      "value": "QRCode Generator"
     }
   ]
 }

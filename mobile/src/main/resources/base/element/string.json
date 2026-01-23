@@ -13,8 +13,20 @@
       "value": "label"
     },
     {
+      "name": "image_recover",
+      "value": "Recover"
+    },
+    {
+      "name": "image_gray",
+      "value": "Gray"
+    },
+    {
       "name": "permission_camera",
-      "value": "camera"
+      "value": ""
+    },
+    {
+      "name": "app_name",
+      "value": "QR Scanner"
     }
   ]
 }

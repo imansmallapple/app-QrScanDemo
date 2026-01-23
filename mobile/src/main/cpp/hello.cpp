@@ -3,13 +3,13 @@
 #include <opencv2/opencv.hpp>
 #include <hilog/log.h>
 
-// 如需自定义，再先 undef，避免 warning
+// If you need custom values, undef first to avoid warnings
 // #undef LOG_DOMAIN
 // #undef LOG_TAG
 // #define LOG_DOMAIN 0xFFEE
 // #define LOG_TAG    "OH_CV_MINI"
 
-// ---- NAPI 方法实现 ----
+// ---- NAPI method implementations ----
 static napi_value Add(napi_env env, napi_callback_info info)
 {
     size_t argc = 2;
@@ -25,12 +25,12 @@ static napi_value Add(napi_env env, napi_callback_info info)
     return sum;
 }
 
-// 你自己的 Img2Gray 实现；这里可先用最小返回，验证打通
+// Your own Img2Gray implementation; start with minimal return to verify the pipeline
 static napi_value Img2Gray(napi_env env, napi_callback_info info)
 {   
     napi_value ret;
     napi_create_object(env, &ret);
-    // 最小字段，防止 ArkTS 端报空
+    // Minimal fields to prevent ArkTS side from seeing null
     napi_value rows, cols, buffSize, abuf;
     napi_create_int32(env, 1, &rows);
     napi_create_int32(env, 1, &cols);
@@ -48,7 +48,7 @@ static napi_value Img2Gray(napi_env env, napi_callback_info info)
     return ret;
 }
 
-// ---- 模块注册（唯一一份）----
+// ---- Module registration (single instance) ----
 EXTERN_C_START
 static napi_value Init(napi_env env, napi_value exports)
 {
@@ -66,7 +66,7 @@ static napi_module g_module = {
     .nm_flags = 0,
     .nm_filename = nullptr,
     .nm_register_func = Init,
-    .nm_modname = "entry", // ArkTS 侧 import 的名字
+    .nm_modname = "entry", // Name imported on the ArkTS side
     .nm_priv = nullptr,
     .reserved = { 0 },
 };

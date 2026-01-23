@@ -13,7 +13,7 @@ struct QRCodeExample {
 
   private async generateQrPixelMap() {
     try {
-      // 生成用于 Image 组件展示的 PixelMap
+      // Generate PixelMap for Image component display
       const size: number = 300;
       this.qrPixelMap = await encodeQrToPixelMap(this.qrCodeValue, size);
     } catch (e) {
@@ -24,7 +24,7 @@ struct QRCodeExample {
 
   build() {
     Column({ space: 24 }) {
-      // 中间白色圆角卡片，内部放二维码
+      // Center white rounded card containing the QR code
       Column() {
         if (this.qrPixelMap) {
           Image(this.qrPixelMap)

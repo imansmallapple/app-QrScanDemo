@@ -30,8 +30,8 @@
     ],
     "products": [
       {
-        "name": "default",
-        "signingConfig": "default",
+        "name": "wearable",
+        "signingConfig": "watch",
         "targetSdkVersion": "6.0.0(20)",
         "compatibleSdkVersion": "6.0.0(20)",
         "runtimeOS": "HarmonyOS",
@@ -41,7 +41,14 @@
             "useNormalizedOHMUrl": true
           }
         }
-      }
+      },
+      {
+        "name": "default",
+        "signingConfig": "default",
+        "compileSdkVersion": 20,
+        "compatibleSdkVersion": 20,
+        "runtimeOS": "OpenHarmony",
+      },
     ],
     "buildModeSet": [
       {
@@ -54,18 +61,6 @@
   },
   "modules": [
     {
-      "name": "mobile",
-      "srcPath": "./mobile",
-      "targets": [
-        {
-          "name": "default",
-          "applyToProducts": [
-            "default"
-          ]
-        }
-      ]
-    },
-    {
       "name": "wearable",
       "srcPath": "./wearable",
       "targets": [
@@ -73,6 +68,12 @@
           "name": "default",
           "applyToProducts": [
             "default"
+          ]
+        },
+        {
+          "name": "watch",
+          "applyToProducts": [
+            "wearable"
           ]
         }
       ]
@@ -90,8 +91,8 @@
       ]
     },
     {
-      "name": "opencv",
-      "srcPath": "./opencv",
+      "name": "mobile",
+      "srcPath": "./mobile",
       "targets": [
         {
           "name": "default",
