@@ -1,45 +1,21 @@
 {
   "app": {
     "signingConfigs": [
-      {
-        "name": "default",
-        "material": {
-          "certpath": "C:/Users/chens/.ohos/config/openharmony/default_QrScanDemo_mrUvjQrvLSkFWOdY2L9LFlU9tAPDk-kF7oD_NVLQmi8=.cer",
-          "keyAlias": "debugKey",
-          "keyPassword": "0000001B3980BE0FE8DB189A8901670289AE77AC2482B4CA0B8315DAF3D85A25B2C71DBB38C51F62D392BA",
-          "profile": "C:/Users/chens/.ohos/config/openharmony/default_QrScanDemo_mrUvjQrvLSkFWOdY2L9LFlU9tAPDk-kF7oD_NVLQmi8=.p7b",
-          "signAlg": "SHA256withECDSA",
-          "storeFile": "C:/Users/chens/.ohos/config/openharmony/default_QrScanDemo_mrUvjQrvLSkFWOdY2L9LFlU9tAPDk-kF7oD_NVLQmi8=.p12",
-          "storePassword": "0000001B58D07C26BC37FC66E71604AC059DAE564B5763469CC8F50F3B5BEBFCE9AB8FA5B758E9D7AD4ECD"
-        }
-      },
-      {
-        "name": "watch",
-        "material": {
-          "certpath": "C:/Users/chens/.ohos/config/watch_QrScanDemo_mrUvjQrvLSkFWOdY2L9LFlU9tAPDk-kF7oD_NVLQmi8=.cer",
-          "keyAlias": "debugKey",
-          "keyPassword": "0000001BAA9D060B4274EBD3B408AE8A71BD3A49CA1753A42CCF2CF4A739D4B1458AA810A6F2405EA3F98A",
-          "profile": "C:/Users/chens/.ohos/config/watch_QrScanDemo_mrUvjQrvLSkFWOdY2L9LFlU9tAPDk-kF7oD_NVLQmi8=.p7b",
-          "signAlg": "SHA256withECDSA",
-          "storeFile": "C:/Users/chens/.ohos/config/watch_QrScanDemo_mrUvjQrvLSkFWOdY2L9LFlU9tAPDk-kF7oD_NVLQmi8=.p12",
-          "storePassword": "0000001B9513C41309E9F4EF74679E0F91DF411C4B25FE77018255801EC338D7A901FE81728786C5F01C01"
-        }
-      }
     ],
     "products": [
-      {
-        "name": "wearable",
-        "signingConfig": "watch",
-        "targetSdkVersion": "6.0.0(20)",
-        "compatibleSdkVersion": "6.0.0(20)",
-        "runtimeOS": "HarmonyOS",
-        "buildOption": {
-          "strictMode": {
-            "caseSensitiveCheck": true,
-            "useNormalizedOHMUrl": true
-          }
-        }
-      },
+//      {
+//        "name": "wearable",
+//        "signingConfig": "watch",
+//        "targetSdkVersion": "6.0.0(20)",
+//        "compatibleSdkVersion": "6.0.0(20)",
+//        "runtimeOS": "HarmonyOS",
+//        "buildOption": {
+//          "strictMode": {
+//            "caseSensitiveCheck": true,
+//            "useNormalizedOHMUrl": true
+//          }
+//        }
+//      },
       {
         "name": "default",
         "signingConfig": "default",
@@ -68,12 +44,12 @@
             "default"
           ]
         },
-        {
-          "name": "watch",
-          "applyToProducts": [
-            "wearable"
-          ]
-        }
+//        {
+//          "name": "watch",
+//          "applyToProducts": [
+//            "wearable"
+//          ]
+//        }
       ]
     },
     {
